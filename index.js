@@ -71,17 +71,15 @@ app.get("/chats/:id/edit", async(req, res) => {
   res.render("edit.ejs", { chat });
 });
 
-app.get("/", (req, res) => {
-  res.send("root is Working");
-});
-
+//Updated route
 app.put("/chats/:id", async (req, res) => {
   let { id } = req.params;
   let { msg: newMsg } = req.body;
+  console.log(newMsg)
   let updatedChat = await Chat.findByIdAndUpdate(
     id,
-    {msg: newMsg}, 
-    {runValidators: true , new: true}
+    { msg: newMsg }, 
+    { runValidators: true , new: true }
   );
   console.log(updatedChat);
   res.redirect("/chats");
@@ -94,6 +92,10 @@ app.delete("/chats/:id", async(req, res) => {
   res.redirect("/chats");
   
 })
+
+app.get("/", (req, res) => {
+  res.send("root is Working");
+});
 
 app.listen(8080, () => {
   console.log("Server is listening on port 8080");
